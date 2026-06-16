@@ -19,46 +19,51 @@
     font-size: 26px;
   }
 
-  /* Zwei-Spalten-Layout */
-  .container {
-    display: flex;
-    gap: 30px;
-    margin-top: 10px;
+  /* ZOOM: komplette Tabelle kleiner skalieren */
+  .scaleWrap {
+    transform: scale(0.75);      /* 75% Größe */
+    transform-origin: top left;
   }
 
   table {
     border-collapse: collapse;
     background: #111;
     color: #f5f5f5;
-    font-size: 14px;
+    font-size: 16px;
+    margin-bottom: 20px;
   }
 
   th, td {
     border: 1px solid #444;
-    padding: 6px 8px;
+    padding: 10px 8px;       /* mehr Höhe */
+    height: 34px;            /* Zeilen höher */
     text-align: center;
+    position: relative;
   }
 
   th {
     background: #222;
-    font-size: 15px;
+    font-size: 17px;
   }
 
   td.label {
     text-align: left;
+    width: 240px;            /* breite linke Spalte */
+    max-width: 240px;
     white-space: nowrap;
-    font-size: 14px;
+    overflow: visible;
+    font-size: 16px;
   }
 
-  /* Eingabefelder ohne Spinner */
+  /* Eingabefelder */
   input[type="number"] {
-    width: 70px;
-    height: 28px;
+    width: 80px;
+    height: 32px;
     background: #000;
     border: 1px solid #555;
     color: #f5f5f5;
     text-align: right;
-    font-size: 14px;
+    font-size: 16px;
     -moz-appearance: textfield;
   }
   input[type=number]::-webkit-inner-spin-button,
@@ -70,17 +75,43 @@
   .readonly {
     background: #111;
     border: none;
-    width: 70px;
-    height: 28px;
+    width: 80px;
+    height: 32px;
     color: #f5f5f5;
     text-align: right;
-    font-size: 14px;
+    font-size: 16px;
+  }
+
+  /* Abwechselnde Spaltenfarben */
+  table td:nth-child(2), table th:nth-child(2) { background: #111; }
+  table td:nth-child(3), table th:nth-child(3) { background: #1a1a1a; }
+  table td:nth-child(4), table th:nth-child(4) { background: #111; }
+  table td:nth-child(5), table th:nth-child(5) { background: #1a1a1a; }
+  table td:nth-child(6), table th:nth-child(6) { background: #111; }
+  table td:nth-child(7), table th:nth-child(7) { background: #1a1a1a; }
+
+  /* Hover: komplette Spalte highlighten */
+  table td:hover,
+  table th:hover {
+    background: #333 !important;
+  }
+
+  table td:hover::before,
+  table th:hover::before {
+    content: "";
+    position: absolute;
+    top: -5000px;
+    bottom: -5000px;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.05);
+    z-index: -1;
   }
 
   #winner {
     margin-top: 15px;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 20px;
   }
 </style>
 </head>
@@ -88,166 +119,153 @@
 
 <h1>Kniffel 7 – Gewinnkarte (digital)</h1>
 
-<div class="container">
+<div class="scaleWrap">
 
-  <!-- LINKER TEIL – OBERER BLOCK -->
-  <table>
-    <thead>
-      <tr>
-        <th>Oberer Teil</th>
-        <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
-      </tr>
-    </thead>
-    <tbody>
+<table id="kniffelTable">
+  <thead>
+    <tr>
+      <th>Oberer Teil</th>
+      <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
+    </tr>
+  </thead>
+  <tbody>
 
-      <tr><td class="label">nur Einser zählen</td>
-        <td><input id="s1_1"></td><td><input id="s2_1"></td><td><input id="s3_1"></td>
-        <td><input id="s4_1"></td><td><input id="s5_1"></td><td><input id="s6_1"></td>
-      </tr>
+    <tr><td class="label">nur Einser zählen</td>
+      <td><input id="s1_1"></td><td><input id="s2_1"></td><td><input id="s3_1"></td>
+      <td><input id="s4_1"></td><td><input id="s5_1"></td><td><input id="s6_1"></td>
+    </tr>
 
-      <tr><td class="label">nur Zweier zählen</td>
-        <td><input id="s1_2"></td><td><input id="s2_2"></td><td><input id="s3_2"></td>
-        <td><input id="s4_2"></td><td><input id="s5_2"></td><td><input id="s6_2"></td>
-      </tr>
+    <tr><td class="label">nur Zweier zählen</td>
+      <td><input id="s1_2"></td><td><input id="s2_2"></td><td><input id="s3_2"></td>
+      <td><input id="s4_2"></td><td><input id="s5_2"></td><td><input id="s6_2"></td>
+    </tr>
 
-      <tr><td class="label">nur Dreier zählen</td>
-        <td><input id="s1_3"></td><td><input id="s2_3"></td><td><input id="s3_3"></td>
-        <td><input id="s4_3"></td><td><input id="s5_3"></td><td><input id="s6_3"></td>
-      </tr>
+    <tr><td class="label">nur Dreier zählen</td>
+      <td><input id="s1_3"></td><td><input id="s2_3"></td><td><input id="s3_3"></td>
+      <td><input id="s4_3"></td><td><input id="s5_3"></td><td><input id="s6_3"></td>
+    </tr>
 
-      <tr><td class="label">nur Vierer zählen</td>
-        <td><input id="s1_4"></td><td><input id="s2_4"></td><td><input id="s3_4"></td>
-        <td><input id="s4_4"></td><td><input id="s5_4"></td><td><input id="s6_4"></td>
-      </tr>
+    <tr><td class="label">nur Vierer zählen</td>
+      <td><input id="s1_4"></td><td><input id="s2_4"></td><td><input id="s3_4"></td>
+      <td><input id="s4_4"></td><td><input id="s5_4"></td><td><input id="s6_4"></td>
+    </tr>
 
-      <tr><td class="label">nur Fünfer zählen</td>
-        <td><input id="s1_5"></td><td><input id="s2_5"></td><td><input id="s3_5"></td>
-        <td><input id="s4_5"></td><td><input id="s5_5"></td><td><input id="s6_5"></td>
-      </tr>
+    <tr><td class="label">nur Fünfer zählen</td>
+      <td><input id="s1_5"></td><td><input id="s2_5"></td><td><input id="s3_5"></td>
+      <td><input id="s4_5"></td><td><input id="s5_5"></td><td><input id="s6_5"></td>
+    </tr>
 
-      <tr><td class="label">nur Sechser zählen</td>
-        <td><input id="s1_6"></td><td><input id="s2_6"></td><td><input id="s3_6"></td>
-        <td><input id="s4_6"></td><td><input id="s5_6"></td><td><input id="s6_6"></td>
-      </tr>
+    <tr><td class="label">nur Sechser zählen</td>
+      <td><input id="s1_6"></td><td><input id="s2_6"></td><td><input id="s3_6"></td>
+      <td><input id="s4_6"></td><td><input id="s5_6"></td><td><input id="s6_6"></td>
+    </tr>
 
-      <tr><td class="label">nur Siebener zählen</td>
-        <td><input id="s1_7"></td><td><input id="s2_7"></td><td><input id="s3_7"></td>
-        <td><input id="s4_7"></td><td><input id="s5_7"></td><td><input id="s6_7"></td>
-      </tr>
+    <tr><td class="label">nur Siebener zählen</td>
+      <td><input id="s1_7"></td><td><input id="s2_7"></td><td><input id="s3_7"></td>
+      <td><input id="s4_7"></td><td><input id="s5_7"></td><td><input id="s6_7"></td>
+    </tr>
 
-      <tr><td class="label">gesamt →</td>
-        <td><input class="readonly" id="sumTop1"></td>
-        <td><input class="readonly" id="sumTop2"></td>
-        <td><input class="readonly" id="sumTop3"></td>
-        <td><input class="readonly" id="sumTop4"></td>
-        <td><input class="readonly" id="sumTop5"></td>
-        <td><input class="readonly" id="sumTop6"></td>
-      </tr>
+    <tr><td class="label">gesamt →</td>
+      <td><input class="readonly" id="sumTop1"></td>
+      <td><input class="readonly" id="sumTop2"></td>
+      <td><input class="readonly" id="sumTop3"></td>
+      <td><input class="readonly" id="sumTop4"></td>
+      <td><input class="readonly" id="sumTop5"></td>
+      <td><input class="readonly" id="sumTop6"></td>
+    </tr>
 
-      <tr><td class="label">Bonus ab 63 (+35)</td>
-        <td><input class="readonly" id="bonus63_1"></td>
-        <td><input class="readonly" id="bonus63_2"></td>
-        <td><input class="readonly" id="bonus63_3"></td>
-        <td><input class="readonly" id="bonus63_4"></td>
-        <td><input class="readonly" id="bonus63_5"></td>
-        <td><input class="readonly" id="bonus63_6"></td>
-      </tr>
+    <tr><td class="label">Bonus ab 63 (+35)</td>
+      <td><input class="readonly" id="bonus63_1"></td>
+      <td><input class="readonly" id="bonus63_2"></td>
+      <td><input class="readonly" id="bonus63_3"></td>
+      <td><input class="readonly" id="bonus63_4"></td>
+      <td><input class="readonly" id="bonus63_5"></td>
+      <td><input class="readonly" id="bonus63_6"></td>
+    </tr>
 
-      <tr><td class="label">Top‑Bonus ab 84 (+35)</td>
-        <td><input class="readonly" id="bonus84_1"></td>
-        <td><input class="readonly" id="bonus84_2"></td>
-        <td><input class="readonly" id="bonus84_3"></td>
-        <td><input class="readonly" id="bonus84_4"></td>
-        <td><input class="readonly" id="bonus84_5"></td>
-        <td><input class="readonly" id="bonus84_6"></td>
-      </tr>
+    <tr><td class="label">Top‑Bonus ab 84 (+35)</td>
+      <td><input class="readonly" id="bonus84_1"></td>
+      <td><input class="readonly" id="bonus84_2"></td>
+      <td><input class="readonly" id="bonus84_3"></td>
+      <td><input class="readonly" id="bonus84_4"></td>
+      <td><input class="readonly" id="bonus84_5"></td>
+      <td><input class="readonly" id="bonus84_6"></td>
+    </tr>
 
-      <tr><td class="label">gesamt oberer Teil →</td>
-        <td><input class="readonly" id="topTotal1"></td>
-        <td><input class="readonly" id="topTotal2"></td>
-        <td><input class="readonly" id="topTotal3"></td>
-        <td><input class="readonly" id="topTotal4"></td>
-        <td><input class="readonly" id="topTotal5"></td>
-        <td><input class="readonly" id="topTotal6"></td>
-      </tr>
+    <tr><td class="label">gesamt oberer Teil →</td>
+      <td><input class="readonly" id="topTotal1"></td>
+      <td><input class="readonly" id="topTotal2"></td>
+      <td><input class="readonly" id="topTotal3"></td>
+      <td><input class="readonly" id="topTotal4"></td>
+      <td><input class="readonly" id="topTotal5"></td>
+      <td><input class="readonly" id="topTotal6"></td>
+    </tr>
 
-    </tbody>
-  </table>
+    <!-- UNTERER TEIL -->
+    <tr><td class="label">Viererpasch</td>
+      <td><input id="s1_4p"></td><td><input id="s2_4p"></td><td><input id="s3_4p"></td>
+      <td><input id="s4_4p"></td><td><input id="s5_4p"></td><td><input id="s6_4p"></td>
+    </tr>
 
-  <!-- RECHTER TEIL – UNTERER BLOCK -->
-  <table>
-    <thead>
-      <tr>
-        <th>Unterer Teil</th>
-        <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
-      </tr>
-    </thead>
-    <tbody>
+    <tr><td class="label">Fünferpasch</td>
+      <td><input id="s1_5p"></td><td><input id="s2_5p"></td><td><input id="s3_5p"></td>
+      <td><input id="s4_5p"></td><td><input id="s5_5p"></td><td><input id="s6_5p"></td>
+    </tr>
 
-      <tr><td class="label">Viererpasch</td>
-        <td><input id="s1_4p"></td><td><input id="s2_4p"></td><td><input id="s3_4p"></td>
-        <td><input id="s4_4p"></td><td><input id="s5_4p"></td><td><input id="s6_4p"></td>
-      </tr>
+    <tr><td class="label">Doppel‑Tripel (25)</td>
+      <td><input id="s1_dt"></td><td><input id="s2_dt"></td><td><input id="s3_dt"></td>
+      <td><input id="s4_dt"></td><td><input id="s5_dt"></td><td><input id="s6_dt"></td>
+    </tr>
 
-      <tr><td class="label">Fünferpasch</td>
-        <td><input id="s1_5p"></td><td><input id="s2_5p"></td><td><input id="s3_5p"></td>
-        <td><input id="s4_5p"></td><td><input id="s5_5p"></td><td><input id="s6_5p"></td>
-      </tr>
+    <tr><td class="label">Fünferstraße (30)</td>
+      <td><input id="s1_fs"></td><td><input id="s2_fs"></td><td><input id="s3_fs"></td>
+      <td><input id="s4_fs"></td><td><input id="s5_fs"></td><td><input id="s6_fs"></td>
+    </tr>
 
-      <tr><td class="label">Doppel‑Tripel (25)</td>
-        <td><input id="s1_dt"></td><td><input id="s2_dt"></td><td><input id="s3_dt"></td>
-        <td><input id="s4_dt"></td><td><input id="s5_dt"></td><td><input id="s6_dt"></td>
-      </tr>
+    <tr><td class="label">Sechserstraße (40)</td>
+      <td><input id="s1_ss"></td><td><input id="s2_ss"></td><td><input id="s3_ss"></td>
+      <td><input id="s4_ss"></td><td><input id="s5_ss"></td><td><input id="s6_ss"></td>
+    </tr>
 
-      <tr><td class="label">Fünferstraße (30)</td>
-        <td><input id="s1_fs"></td><td><input id="s2_fs"></td><td><input id="s3_fs"></td>
-        <td><input id="s4_fs"></td><td><input id="s5_fs"></td><td><input id="s6_fs"></td>
-      </tr>
+    <tr><td class="label">Super‑Kniffel (60)</td>
+      <td><input id="s1_sk"></td><td><input id="s2_sk"></td><td><input id="s3_sk"></td>
+      <td><input id="s4_sk"></td><td><input id="s5_sk"></td><td><input id="s6_sk"></td>
+    </tr>
 
-      <tr><td class="label">Sechserstraße (40)</td>
-        <td><input id="s1_ss"></td><td><input id="s2_ss"></td><td><input id="s3_ss"></td>
-        <td><input id="s4_ss"></td><td><input id="s5_ss"></td><td><input id="s6_ss"></td>
-      </tr>
+    <tr><td class="label">Chance</td>
+      <td><input id="s1_ch"></td><td><input id="s2_ch"></td><td><input id="s3_ch"></td>
+      <td><input id="s4_ch"></td><td><input id="s5_ch"></td><td><input id="s6_ch"></td>
+    </tr>
 
-      <tr><td class="label">Super‑Kniffel (60)</td>
-        <td><input id="s1_sk"></td><td><input id="s2_sk"></td><td><input id="s3_sk"></td>
-        <td><input id="s4_sk"></td><td><input id="s5_sk"></td><td><input id="s6_sk"></td>
-      </tr>
+    <tr><td class="label">gesamt unterer Teil →</td>
+      <td><input class="readonly" id="sumBottom1"></td>
+      <td><input class="readonly" id="sumBottom2"></td>
+      <td><input class="readonly" id="sumBottom3"></td>
+      <td><input class="readonly" id="sumBottom4"></td>
+      <td><input class="readonly" id="sumBottom5"></td>
+      <td><input class="readonly" id="sumBottom6"></td>
+    </tr>
 
-      <tr><td class="label">Chance</td>
-        <td><input id="s1_ch"></td><td><input id="s2_ch"></td><td><input id="s3_ch"></td>
-        <td><input id="s4_ch"></td><td><input id="s5_ch"></td><td><input id="s6_ch"></td>
-      </tr>
+    <tr><td class="label">gesamt oberer Teil →</td>
+      <td><input class="readonly" id="topAgain1"></td>
+      <td><input class="readonly" id="topAgain2"></td>
+      <td><input class="readonly" id="topAgain3"></td>
+      <td><input class="readonly" id="topAgain4"></td>
+      <td><input class="readonly" id="topAgain5"></td>
+      <td><input class="readonly" id="topAgain6"></td>
+    </tr>
 
-      <tr><td class="label">gesamt unterer Teil →</td>
-        <td><input class="readonly" id="sumBottom1"></td>
-        <td><input class="readonly" id="sumBottom2"></td>
-        <td><input class="readonly" id="sumBottom3"></td>
-        <td><input class="readonly" id="sumBottom4"></td>
-        <td><input class="readonly" id="sumBottom5"></td>
-        <td><input class="readonly" id="sumBottom6"></td>
-      </tr>
+    <tr><td class="label">Endsumme →</td>
+      <td><input class="readonly" id="total1"></td>
+      <td><input class="readonly" id="total2"></td>
+      <td><input class="readonly" id="total3"></td>
+      <td><input class="readonly" id="total4"></td>
+      <td><input class="readonly" id="total5"></td>
+      <td><input class="readonly" id="total6"></td>
+    </tr>
 
-      <tr><td class="label">gesamt oberer Teil →</td>
-        <td><input class="readonly" id="topAgain1"></td>
-        <td><input class="readonly" id="topAgain2"></td>
-        <td><input class="readonly" id="topAgain3"></td>
-        <td><input class="readonly" id="topAgain4"></td>
-        <td><input class="readonly" id="topAgain5"></td>
-        <td><input class="readonly" id="topAgain6"></td>
-      </tr>
-
-      <tr><td class="label">Endsumme →</td>
-        <td><input class="readonly" id="total1"></td>
-        <td><input class="readonly" id="total2"></td>
-        <td><input class="readonly" id="total3"></td>
-        <td><input class="readonly" id="total4"></td>
-        <td><input class="readonly" id="total5"></td>
-        <td><input class="readonly" id="total6"></td>
-      </tr>
-
-    </tbody>
-  </table>
+  </tbody>
+</table>
 
 </div>
 
